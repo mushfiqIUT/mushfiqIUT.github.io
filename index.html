@@ -64,7 +64,7 @@ section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 .btn.primary { background: var(--accent); color: var(--surface); }
 .btn.ghost { color: var(--accent); background: transparent; }
 .photo { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 6px solid var(--surface); box-shadow: 0 0 0 2px var(--accent), 0 18px 40px rgba(19,35,58,.18); justify-self: end; }
-.stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 44px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 44px; }
 .stat { background: var(--surface); padding: 18px 18px 16px; }
 .stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .stat span { display: block; font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
@@ -111,13 +111,69 @@ section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 .contact dt { font-family: var(--mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
 .contact dd { margin: 0; overflow-wrap: anywhere; }
 footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+
+/* How I work: process flow */
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 14px; }
+.band { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
+.band-label { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.band-label small { display: block; color: var(--muted); text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: 13px; margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { border-radius: 999px; padding: 6px 12px; font-size: 14px; line-height: 1.3; }
+.pill.ai { background: var(--accent-soft); border: 1px dashed var(--accent); animation: glow 4s ease-in-out infinite; animation-delay: calc(var(--i) * .8s); }
+.pill.human { border: 1px solid var(--ink); }
+@keyframes glow { 0%, 70%, 100% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); } }
+.drips { display: grid; grid-template-columns: repeat(7, 1fr); height: 22px; margin-left: 186px; }
+.drips span { position: relative; }
+.drips span::before { content: ""; position: absolute; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--accent); opacity: 0; animation: drip 2.8s linear infinite; animation-delay: calc(var(--i) * .4s); }
+.drips.up span::before { background: var(--ink); animation-name: rise; }
+@keyframes drip { 0% { top: 0; opacity: 0; } 20% { opacity: 1; } 100% { top: 18px; opacity: 0; } }
+@keyframes rise { 0% { top: 18px; opacity: 0; } 20% { opacity: .8; } 100% { top: 0; opacity: 0; } }
+.pipeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-left: 186px; list-style: none; padding: 0; margin-top: 0; margin-bottom: 0; }
+.stage { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 14px; animation: lit 7s infinite; animation-delay: calc(var(--i) * 1s); }
+.stage:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 14px; color: var(--accent); font-size: 14px; }
+.stage .n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.stage h3 { font-size: 15px; margin: 2px 0 4px; }
+.stage p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+@keyframes lit { 0%, 12% { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); } 16%, 100% { border-color: var(--line); box-shadow: none; } }
+.pipe-label { position: absolute; }
+.flow-row { position: relative; }
+.flow-row > .band-label { position: absolute; left: 0; top: 10px; width: 170px; }
+.loopnote { margin: 4px 0 0 186px; font-size: 13px; color: var(--muted); }
+.process-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-top: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.panel h3 { margin-bottom: 14px; }
+.client-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.client-steps li { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
+.client-steps .n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.client-steps strong { display: block; margin: 2px 0 4px; font-size: 15px; }
+.client-steps span.d { font-size: 14px; color: var(--muted); }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.stack li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; background: var(--bg); animation: scan 5s infinite; animation-delay: calc(var(--i) * 1s); }
+.stack li em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+@keyframes scan { 0%, 16% { border-color: var(--accent); background: var(--accent-soft); } 22%, 100% { border-color: var(--line); background: var(--bg); } }
+.panel .note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+@media (max-width: 860px) {
+  .band { grid-template-columns: 1fr; gap: 8px; }
+  .flow-row > .band-label { position: static; width: auto; margin-bottom: 8px; }
+  .pipeline, .drips, .loopnote { margin-left: 0; }
+  .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .stage:not(:last-child)::after { display: none; }
+  .drips { grid-template-columns: repeat(4, 1fr); }
+  .process-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { .client-steps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .pill.ai, .drips span::before, .stage, .stack li { animation: none; }
+  .drips { display: none; }
+}
+
 @media (max-width: 860px) {
   .two, .contact { grid-template-columns: 1fr; }
   .hero .split { grid-template-columns: 120px 1fr; grid-template-areas: "photo head" "body body"; column-gap: 20px; row-gap: 4px; }
   .hero .head { align-self: center; }
   .photo { justify-self: start; max-width: 120px; border-width: 4px; }
   .hero h1 { font-size: clamp(34px, 9vw, 52px); }
-  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stats { grid-template-columns: repeat(4, 1fr); }
   .role { grid-template-columns: 1fr; gap: 6px; }
   nav { display: none; }
 }
@@ -130,7 +186,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   <div class="wrap">
     <a class="brand" href="#top">Mushfiqur Rahman</a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      <a href="#process">How I work</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -159,11 +215,13 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <div class="stat" role="listitem"><b>25</b><span>engineers' worth of output from a lean, AI-assisted team</span></div>
       <div class="stat" role="listitem"><b>110K+</b><span>sign-ups for The Ivy's loyalty and booking app</span></div>
       <div class="stat" role="listitem"><b>2</b><span>Restaurant Marketer &amp; Innovator (RMI) Awards for Bill's</span></div>
-      <div class="stat" role="listitem"><b>150+</b><span>web and mobile applications delivered end to end</span></div>
+      <div class="stat" role="listitem"><b>200+</b><span>projects for 50+ clients at TheLoyaltyCo</span></div>
+      <div class="stat" role="listitem"><b>35+</b><span>integration partners: booking, CRM, payments, wallets, networks</span></div>
+      <div class="stat" role="listitem"><b>250+</b><span>web and mobile projects delivered end to end across my career</span></div>
     </div>
     <div class="integrations">
-      <p class="eyebrow">20+ platforms I've integrated</p>
-      <div class="marquee" tabindex="0" aria-label="Platforms integrated"><div class="track rev"><div class="set"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span></div><div class="set" aria-hidden="true"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span></div></div></div>
+      <p class="eyebrow">35+ platforms and partners I've integrated</p>
+      <div class="marquee" tabindex="0" aria-label="Platforms integrated"><div class="track rev"><div class="set"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span><span class="chip">Kalvio</span><span class="chip">Quad</span><span class="chip">Sprout</span><span class="chip">EventOn</span><span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">Cisco Meraki</span><span class="chip">Juniper</span><span class="chip">HP-Aruba</span><span class="chip">Huawei</span><span class="chip">Mikrotik</span><span class="chip">Ubiquiti</span></div><div class="set" aria-hidden="true"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span><span class="chip">Kalvio</span><span class="chip">Quad</span><span class="chip">Sprout</span><span class="chip">EventOn</span><span class="chip">Azure</span><span class="chip">AWS</span><span class="chip">Cisco Meraki</span><span class="chip">Juniper</span><span class="chip">HP-Aruba</span><span class="chip">Huawei</span><span class="chip">Mikrotik</span><span class="chip">Ubiquiti</span></div></div></div>
     </div>
   </div>
 </section>
@@ -178,13 +236,47 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <p>As AI changes how software gets built, I help teams get the most from it, with the right balance of automation and human judgement.</p>
     </div>
     <div>
-      <p class="eyebrow">How I work</p>
+      <p class="eyebrow">How I lead teams</p>
       <ol class="steps">
         <li><span class="n">01</span><div><strong>Understand the problem</strong><em>Turn business goals into a clear technical plan with stakeholders.</em></div></li>
         <li><span class="n">02</span><div><strong>Work as one team</strong><em>Product, design, QA and clients together, with Scrum, code review and CI/CD.</em></div></li>
         <li><span class="n">03</span><div><strong>Build it hands-on</strong><em>From code to cloud, with tests that let us change it safely.</em></div></li>
         <li><span class="n">04</span><div><strong>Use AI where it helps</strong><em>Agents and automation for the repetitive work, with human review.</em></div></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">How I work</p>
+    <h2>From idea to production, with AI and people in the loop</h2>
+    <p class="lede">AI agents speed up every stage of delivery. Guardrails keep them safe, and human judgement decides what ships.</p>
+    <div class="flow" role="group" aria-label="Delivery process with an AI layer above and human judgement below">
+      <div class="band"><span class="band-label">AI layer<small>speeds up every stage</small></span><div class="pills"><span class="pill ai" style="--i:0">Coding &amp; review agents</span><span class="pill ai" style="--i:1">RAG over your docs and data</span><span class="pill ai" style="--i:2">Guardrails: permissions, PII redaction, human approval</span><span class="pill ai" style="--i:3">Evals, logging &amp; cost control</span></div></div>
+      <div class="drips" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span></div>
+      <div class="flow-row"><span class="band-label">Delivery<small>full stack, end to end</small></span>
+        <ol class="pipeline"><li class="stage" style="--i:0"><span class="n">01</span><h3>Discover</h3><p>Users, stakeholders and the real journey</p></li><li class="stage" style="--i:1"><span class="n">02</span><h3>Design</h3><p>Product, architecture and platform choice</p></li><li class="stage" style="--i:2"><span class="n">03</span><h3>Build</h3><p>UI, APIs, data and integrations</p></li><li class="stage" style="--i:3"><span class="n">04</span><h3>Test</h3><p>TDD, test pyramid; AI tests reviewed</p></li><li class="stage" style="--i:4"><span class="n">05</span><h3>Ship</h3><p>CI/CD, infrastructure as code, cloud</p></li><li class="stage" style="--i:5"><span class="n">06</span><h3>Run</h3><p>Monitoring, load, capacity and cost</p></li><li class="stage" style="--i:6"><span class="n">07</span><h3>Improve</h3><p>Feedback and data back into discovery</p></li></ol>
+      </div>
+      <p class="loopnote">↺ Each release feeds the next round of discovery.</p>
+      <div class="drips up" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span></div>
+      <div class="band"><span class="band-label">Human judgement<small>decides what ships</small></span><div class="pills"><span class="pill human">Critical thinking</span><span class="pill human">Real end-user perspective</span><span class="pill human">Debug from the inside out</span><span class="pill human">15+ years across the full stack</span></div></div>
+    </div>
+    <div class="process-grid">
+      <div class="panel">
+        <h3>How I work with clients</h3>
+        <ol class="client-steps">
+          <li><span class="n">01</span><strong>Listen and discover</strong><span class="d">Understand the business goal, the users and what already exists.</span></li>
+          <li><span class="n">02</span><strong>Compare options and estimate</strong><span class="d">Recommend the best-fit platforms and approach, with honest costs and trade-offs.</span></li>
+          <li><span class="n">03</span><strong>Deliver in visible steps</strong><span class="d">Staging, demos and regular updates, with in-house and partner teams working to one plan.</span></li>
+          <li><span class="n">04</span><strong>Launch, support and improve</strong><span class="d">Monitoring, quick fixes and reporting, then the next round of improvements.</span></li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h3>Debug from the inside out</h3>
+        <ul class="stack"><li style="--i:0"><span>Browser &amp; UX</span><em>what the user sees</em></li><li style="--i:1"><span>CDN &amp; network</span><em>DNS, caching, TLS</em></li><li style="--i:2"><span>API &amp; services</span><em>logic, queues, auth</em></li><li style="--i:3"><span>Database</span><em>queries, locks, indexes</em></li><li style="--i:4"><span>Servers &amp; cloud</span><em>capacity, load, cost</em></li></ul>
+        <p class="note">I trace a problem through every layer until I find the real cause, not just the symptom.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -205,12 +297,12 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
         <h3>Loyalty and booking platforms</h3>
         <p>Native and cross-platform apps, booking platforms and websites for hospitality groups across the UK, Ibiza, Dubai and New York. For Bill's, I rebuilt the OpenTable booking flow with slot locking, card capture (Stripe 3DS) and bot protection, stable through Christmas peaks.</p>
         <p class="result">110K+ sign-ups for The Ivy; two Restaurant Marketer &amp; Innovator (RMI) Awards for Bill's.</p>
-        <div class="tags"><span class="tag">iOS &amp; Android</span><span class="tag">OpenTable</span><span class="tag">Stripe</span><span class="tag">Laravel</span></div>
+        <div class="tags"><span class="tag">iOS &amp; Android</span><span class="tag">WordPress</span><span class="tag">OpenTable</span><span class="tag">Stripe</span></div>
       </article>
       <article class="card">
         <span class="org">Adfinix · Head of Engineering</span>
         <h3>Ad network platform (SSP &amp; DSP)</h3>
-        <p>Microservices ad-serving platform for one of Bangladesh's leading ad networks, serving clients including Veon and Transsion.</p>
+        <p>Microservice-based distributed ad platform for one of Bangladesh's leading ad networks, serving clients including TSports, Veon, Banglalink, GP and Transsion.</p>
         <p class="result">AWS migration: +35% uptime and performance; 25% lower server costs.</p>
         <div class="tags"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">Kubernetes</span><span class="tag">Redis</span></div>
       </article>
@@ -267,10 +359,11 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
           <h3>Technical Lead</h3>
           <p class="where">TheLoyaltyCo (TEP Holdings) · Manchester, UK</p>
           <ul>
-            <li>Led technical delivery of loyalty apps, booking platforms and websites for brands including The Ivy, Bill's, Caprice Holdings, D&amp;D London, San Carlo, O Beach, Boisdale and ETM Group.</li>
-            <li>Integrated 20+ platforms through APIs and webhooks, from OpenTable and SevenRooms to Salesforce, HubSpot, Stripe and Apple/Google Wallet.</li>
-            <li>Maintained and extended Bupp, a C#/.NET and MSSQL loyalty marketplace, including partner APIs and documentation.</li>
-            <li>Ran the release process across client sites (Git branching, staging, smoke testing) and managed external partner development teams.</li>
+            <li>Delivered 200+ projects for 50+ clients, including loyalty apps, booking platforms and websites for The Ivy, Bill's, Caprice Holdings, D&amp;D London, San Carlo, O Beach, Boisdale and ETM Group.</li>
+            <li>Integrated 35+ partner platforms through APIs and webhooks, from OpenTable and SevenRooms to Salesforce, HubSpot, Stripe and Apple/Google Wallet.</li>
+            <li>Maintained and extended Bupp, a C#/.NET and MSSQL loyalty marketplace white-labelled for other UK clients such as LSH Auto.</li>
+            <li>Advised clients on platform choice and technical approach, with estimates and technical plans.</li>
+            <li>Ran the release process and wrote the process, API documentation and onboarding guides; managed UK and offshore partner teams to scope, quality and deadlines.</li>
             <li>Led and mentored distributed teams of up to 20+ engineers; ran Scrum with code review, TDD and CI/CD.</li>
           </ul>
         </div>
@@ -281,8 +374,9 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
           <h3>Head of Engineering</h3>
           <p class="where">Adfinix · Dhaka, Bangladesh</p>
           <ul>
-            <li>Grew and led a 10-person team building a microservices ad platform (SSP &amp; DSP).</li>
-            <li>Led the AWS migration; Redis/KeyDB caching and rate limiting cut server costs by 25%.</li>
+            <li>Grew and led a 10-person engineering team, running recruitment, for a microservice-based distributed ad platform (SSP &amp; DSP).</li>
+            <li>Worked with the founder and business directors to deliver ad-tech products for TSports, Veon, Banglalink, GP and Transsion, plus white-label products for South Asian markets.</li>
+            <li>Led the AWS migration (+35% uptime and performance); caching and rate limiting cut server costs by 25%.</li>
           </ul>
         </div>
       </div>
@@ -292,9 +386,10 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
           <h3>Senior Software Engineer / Software Engineer</h3>
           <p class="where">IMpulse (BD) Ltd · Dhaka, Bangladesh</p>
           <ul>
-            <li>Delivered software for pharmaceutical clients Actelion (Johnson &amp; Johnson) and Idorsia, including their research eLibrary.</li>
-            <li>Key developer of Pulselinks (real-time event management SaaS) and PowERPlay (ERP, CRM and client portal).</li>
-            <li>Mentored 15+ junior developers; Technical Project Manager for several clients.</li>
+            <li>Started as a developer and became lead developer of the hybrid mobile and web team for European clients, owning the full stack and quick to learn any new stack.</li>
+            <li>Built the research eLibrary for Actelion (Johnson &amp; Johnson) and Idorsia; key developer of Pulselinks (event management SaaS) and PowERPlay (ERP, CRM and client portal).</li>
+            <li>Through ownership and accountability, joined the core leadership team, leading people, delivery processes and key client accounts.</li>
+            <li>Mentored 15+ fresh university graduates into key company resources.</li>
           </ul>
         </div>
       </div>
@@ -308,7 +403,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
     <h2>What I work with</h2>
     <div class="skills">
       <div class="skill"><h3>AI &amp; automation</h3><div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">OpenAI APIs</span><span class="tag">LLM workflows</span></div></div>
-      <div class="skill"><h3>Full-stack (web &amp; mobile)</h3><div class="tags"><span class="tag">PHP/Laravel</span><span class="tag">Python</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">C#/ASP.NET</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Node.js</span></div></div>
+      <div class="skill"><h3>Full-stack (web &amp; mobile)</h3><div class="tags"><span class="tag">PHP/Laravel</span><span class="tag">Python</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">C#/ASP.NET</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Node.js</span><span class="tag">WordPress</span></div></div>
       <div class="skill"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span></div></div>
       <div class="skill"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Oracle PL/SQL</span><span class="tag">MSSQL</span><span class="tag">ClickHouse</span><span class="tag">Redis</span></div></div>
       <div class="skill"><h3>Architecture &amp; practice</h3><div class="tags"><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">WebSockets</span><span class="tag">OAuth2/JWT</span><span class="tag">TDD</span><span class="tag">Scrum</span></div></div>
@@ -321,7 +416,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
 <section id="clients">
   <div class="wrap">
     <p class="eyebrow">Clients and partners</p>
-    <div class="marquee" tabindex="0" aria-label="Clients and partners"><div class="track"><div class="set"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span></div><div class="set" aria-hidden="true"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span></div></div></div>
+    <div class="marquee" tabindex="0" aria-label="Clients and partners"><div class="track"><div class="set"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span><span class="chip">TSports</span><span class="chip">Banglalink</span><span class="chip">Grameenphone (GP)</span></div><div class="set" aria-hidden="true"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span><span class="chip">TSports</span><span class="chip">Banglalink</span><span class="chip">Grameenphone (GP)</span></div></div></div>
   </div>
 </section>
 
