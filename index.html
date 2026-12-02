@@ -94,6 +94,9 @@ section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 .skill h3 { font-size: 15px; margin-bottom: 10px; }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .track { display: flex; gap: 12px; width: max-content; animation: scroll 40s linear infinite; }
+.integrations { margin-top: 28px; }
+.integrations .eyebrow { margin-bottom: 12px; }
+.track.rev { animation-direction: reverse; animation-duration: 50s; }
 .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
 .set { display: contents; }
 .chip { flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 16px; white-space: nowrap; }
@@ -158,6 +161,10 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <div class="stat" role="listitem"><b>2</b><span>Restaurant Marketer &amp; Innovator (RMI) Awards for Bill's</span></div>
       <div class="stat" role="listitem"><b>150+</b><span>web and mobile applications delivered end to end</span></div>
     </div>
+    <div class="integrations">
+      <p class="eyebrow">20+ platforms I've integrated</p>
+      <div class="marquee" tabindex="0" aria-label="Platforms integrated"><div class="track rev"><div class="set"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span></div><div class="set" aria-hidden="true"><span class="chip">OpenTable</span><span class="chip">SevenRooms</span><span class="chip">ResDiary</span><span class="chip">CoverManager</span><span class="chip">DesignMyNight</span><span class="chip">Ivvy</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Airship</span><span class="chip">Atreemo</span><span class="chip">Revinate</span><span class="chip">Freshdesk</span><span class="chip">me&amp;u</span><span class="chip">Fanzo</span><span class="chip">Stripe</span><span class="chip">Apple Wallet</span><span class="chip">Google Wallet</span><span class="chip">BriteVerify</span><span class="chip">OpenAI</span></div></div></div>
+    </div>
   </div>
 </section>
 
@@ -196,9 +203,9 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <article class="card">
         <span class="org">The Ivy · Bill's · D&amp;D London · O Beach</span>
         <h3>Loyalty and booking platforms</h3>
-        <p>Native apps, booking integrations and websites for hospitality groups across the UK, Ibiza, Dubai and New York.</p>
+        <p>Native and cross-platform apps, booking platforms and websites for hospitality groups across the UK, Ibiza, Dubai and New York. For Bill's, I rebuilt the OpenTable booking flow with slot locking, card capture (Stripe 3DS) and bot protection, stable through Christmas peaks.</p>
         <p class="result">110K+ sign-ups for The Ivy; two Restaurant Marketer &amp; Innovator (RMI) Awards for Bill's.</p>
-        <div class="tags"><span class="tag">iOS &amp; Android</span><span class="tag">Laravel</span><span class="tag">APIs</span></div>
+        <div class="tags"><span class="tag">iOS &amp; Android</span><span class="tag">OpenTable</span><span class="tag">Stripe</span><span class="tag">Laravel</span></div>
       </article>
       <article class="card">
         <span class="org">Adfinix · Head of Engineering</span>
@@ -223,8 +230,27 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <article class="card">
         <span class="org">TheLoyaltyCo · TLC Solutions</span>
         <h3>Captive-portal Wi-Fi platform</h3>
-        <p>Branded guest Wi-Fi web apps integrated with Cisco, Juniper, HP-Aruba, Huawei and Mikrotik network devices, with guest sign-ups flowing into CRMs such as HubSpot, Salesforce and SevenRooms.</p>
-        <div class="tags"><span class="tag">Networking</span><span class="tag">CRM</span><span class="tag">HubSpot</span><span class="tag">Integrations</span></div>
+        <p>Branded guest Wi-Fi web apps integrated with Cisco, Juniper, HP-Aruba, Huawei and Mikrotik network devices, with guest sign-ups and consent synced to HubSpot, Salesforce, Mailchimp and SevenRooms, and email validation via BriteVerify. Brands included SLG, Babbo, Gino D'Acampo and Robuchon.</p>
+        <div class="tags"><span class="tag">Cisco Meraki</span><span class="tag">HubSpot</span><span class="tag">Salesforce</span><span class="tag">Mailchimp</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Caprice Holdings · The Ivy Collection</span>
+        <h3>Restaurant group platforms</h3>
+        <p>Multi-site booking and enquiry platforms for J Sheekey, Scott's, Sexy Fish, 34 Mayfair, Bacchanalia, Balthazar, The Ivy Collection and Ivy Asia, with restaurant-specific sites, Git-based releases and staging.</p>
+        <p class="result">OpenTable booking incl. prepaid experiences; Ivvy private dining; Salesforce lead capture.</p>
+        <div class="tags"><span class="tag">WordPress multisite</span><span class="tag">OpenTable</span><span class="tag">Ivvy</span><span class="tag">Salesforce</span></div>
+      </article>
+      <article class="card">
+        <span class="org">Boisdale · with a partner team</span>
+        <h3>Membership platform</h3>
+        <p>New membership platform build: I led requirements, technical review, QA and go-live, including CRM integration, admin-created memberships, bulk uploads and digital membership cards.</p>
+        <div class="tags"><span class="tag">Atreemo</span><span class="tag">Apple Wallet</span><span class="tag">Google Wallet</span><span class="tag">QA</span></div>
+      </article>
+      <article class="card">
+        <span class="org">San Carlo · Tattu · AddMind · O Beach</span>
+        <h3>SevenRooms booking integrations</h3>
+        <p>Native booking journeys on the SevenRooms API, with payments, upsells at booking and a spin-the-wheel gamification campaign for San Carlo.</p>
+        <div class="tags"><span class="tag">SevenRooms</span><span class="tag">Payments</span><span class="tag">Upsells</span></div>
       </article>
     </div>
   </div>
@@ -241,8 +267,10 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
           <h3>Technical Lead</h3>
           <p class="where">TheLoyaltyCo (TEP Holdings) · Manchester, UK</p>
           <ul>
-            <li>Led technical delivery of loyalty apps, booking platforms and websites for brands including The Ivy, Bill's, D&amp;D London, O Beach and Brownsword Hotels.</li>
-            <li>Integrated booking, CRM, payment and network systems into one joined-up member journey per brand.</li>
+            <li>Led technical delivery of loyalty apps, booking platforms and websites for brands including The Ivy, Bill's, Caprice Holdings, D&amp;D London, San Carlo, O Beach, Boisdale and ETM Group.</li>
+            <li>Integrated 20+ platforms through APIs and webhooks, from OpenTable and SevenRooms to Salesforce, HubSpot, Stripe and Apple/Google Wallet.</li>
+            <li>Maintained and extended Bupp, a C#/.NET and MSSQL loyalty marketplace, including partner APIs and documentation.</li>
+            <li>Ran the release process across client sites (Git branching, staging, smoke testing) and managed external partner development teams.</li>
             <li>Led and mentored distributed teams of up to 20+ engineers; ran Scrum with code review, TDD and CI/CD.</li>
           </ul>
         </div>
@@ -284,7 +312,8 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <div class="skill"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span></div></div>
       <div class="skill"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Oracle PL/SQL</span><span class="tag">MSSQL</span><span class="tag">ClickHouse</span><span class="tag">Redis</span></div></div>
       <div class="skill"><h3>Architecture &amp; practice</h3><div class="tags"><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">WebSockets</span><span class="tag">OAuth2/JWT</span><span class="tag">TDD</span><span class="tag">Scrum</span></div></div>
-      <div class="skill"><h3>Devices &amp; integrations</h3><div class="tags"><span class="tag">RFID</span><span class="tag">IoT</span><span class="tag">Network vendors</span><span class="tag">Booking &amp; CRM APIs</span></div></div>
+      <div class="skill"><h3>Booking &amp; CRM integrations</h3><div class="tags"><span class="tag">OpenTable</span><span class="tag">SevenRooms</span><span class="tag">Salesforce</span><span class="tag">HubSpot</span><span class="tag">Airship</span><span class="tag">Stripe</span></div></div>
+      <div class="skill"><h3>Devices &amp; networks</h3><div class="tags"><span class="tag">RFID</span><span class="tag">IoT</span><span class="tag">Cisco Meraki</span><span class="tag">Juniper</span><span class="tag">HP-Aruba</span></div></div>
     </div>
   </div>
 </section>
@@ -292,7 +321,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
 <section id="clients">
   <div class="wrap">
     <p class="eyebrow">Clients and partners</p>
-    <div class="marquee" tabindex="0" aria-label="Clients and partners"><div class="track"><div class="set"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">D&amp;D London</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">The Island Quarter</span><span class="chip">Brownsword Hotels</span><span class="chip">Veon</span><span class="chip">Transsion</span></div><div class="set" aria-hidden="true"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">D&amp;D London</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">The Island Quarter</span><span class="chip">Brownsword Hotels</span><span class="chip">Veon</span><span class="chip">Transsion</span></div></div></div>
+    <div class="marquee" tabindex="0" aria-label="Clients and partners"><div class="track"><div class="set"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span></div><div class="set" aria-hidden="true"><span class="chip">Actelion (Johnson &amp; Johnson)</span><span class="chip">Idorsia</span><span class="chip">The Ivy</span><span class="chip">Bill's</span><span class="chip">Sexy Fish</span><span class="chip">Scott's</span><span class="chip">J Sheekey</span><span class="chip">Balthazar</span><span class="chip">D&amp;D London</span><span class="chip">San Carlo</span><span class="chip">Boisdale</span><span class="chip">Tattu</span><span class="chip">O Beach Ibiza &amp; Dubai</span><span class="chip">Solutions Leisure Group</span><span class="chip">AddMind</span><span class="chip">ETM Group</span><span class="chip">Dakota Hotels</span><span class="chip">Brownsword Hotels</span><span class="chip">Gino D'Acampo</span><span class="chip">The Island Quarter</span><span class="chip">Veon</span><span class="chip">Transsion</span></div></div></div>
   </div>
 </section>
 
