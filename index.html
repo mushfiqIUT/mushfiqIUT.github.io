@@ -57,7 +57,7 @@ section { padding: 64px 0; border-bottom: 1px solid var(--line); }
 .hero .head { grid-area: head; align-self: end; }
 .hero .body { grid-area: body; align-self: start; }
 .hero .photo { grid-area: photo; }
-.tagline { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.4; margin: 18px 0 14px; max-width: 30ch; }
+.tagline { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.4; margin: 18px 0 14px; max-width: 38ch; }
 .lede { color: var(--muted); max-width: 60ch; margin: 0 0 24px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
@@ -199,8 +199,8 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <h1>Md Mushfiqur Rahman</h1>
     </div>
     <div class="body">
-      <p class="tagline">I build the software businesses run on, and I use AI to build it faster.</p>
-      <p class="lede">For 15+ years, long before AI coding tools, I've designed, built and deployed web and mobile platforms hands-on for clients across the UK, Europe and the Middle East. AI takes the repetitive work off my plate; because I know how things should work, I can see where it gets things wrong.</p>
+      <p class="tagline">I design and build the software businesses run on. AI now makes me faster, and hands-on experience across the full stack means I can make sure it&rsquo;s right.</p>
+      <p class="lede">For 15+ years, long before AI coding tools, I've designed, built and deployed web and mobile platforms for clients across the UK, Europe and the Middle East. I use AI for the repetitive work, then check what it produces: I test critically and can debug anywhere in the stack.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:rifat.mushfiq@gmail.com">Email me</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/mushfiqur-rahman-91a29639/">LinkedIn profile</a>
@@ -231,7 +231,7 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
     <div class="prose">
       <p class="eyebrow">About</p>
       <h2>Hands-on, critical, and practical about AI</h2>
-      <p>I'm a full-stack engineer at heart and a technical lead by experience. I've led distributed teams of up to 20+ engineers across the UK, EU and Asia, and I still write code, review pull requests and debug production issues myself.</p>
+      <p>I'm a full-stack engineer at heart and a technical lead by experience. I've led and mentored 50+ engineers, most recently distributed teams of up to 20+ across the UK, EU and Asia, and I still write code, review pull requests and debug production issues myself. I bring multidisciplinary teams, specialists and stakeholders together through clear process and people-first leadership.</p>
       <p>I test critically and can track a problem anywhere in the stack: browser, API, database, server configuration, load and concurrency. That matters more now that AI writes a lot of code: someone has to know when it's wrong.</p>
       <p>As AI changes how software gets built, I help teams get the most from it, with the right balance of automation and human judgement.</p>
     </div>
@@ -239,9 +239,9 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
       <p class="eyebrow">How I lead teams</p>
       <ol class="steps">
         <li><span class="n">01</span><div><strong>Understand the problem</strong><em>Turn business goals into a clear technical plan with stakeholders.</em></div></li>
-        <li><span class="n">02</span><div><strong>Work as one team</strong><em>Product, design, QA and clients together, with Scrum, code review and CI/CD.</em></div></li>
+        <li><span class="n">02</span><div><strong>Work as one team</strong><em>Product, design, QA and clients together, with Scrum, TDD and CI/CD.</em></div></li>
         <li><span class="n">03</span><div><strong>Build it hands-on</strong><em>From code to cloud, with tests that let us change it safely.</em></div></li>
-        <li><span class="n">04</span><div><strong>Use AI where it helps</strong><em>Agents and automation for the repetitive work, with human review.</em></div></li>
+        <li><span class="n">04</span><div><strong>Use AI where it helps</strong><em>Agents and automation for the repetitive work; AI output reviewed and tested like any other code.</em></div></li>
       </ol>
     </div>
   </div>
@@ -402,11 +402,12 @@ footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
     <p class="eyebrow">Skills</p>
     <h2>What I work with</h2>
     <div class="skills">
-      <div class="skill"><h3>AI &amp; automation</h3><div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">OpenAI APIs</span><span class="tag">LLM workflows</span></div></div>
-      <div class="skill"><h3>Full-stack (web &amp; mobile)</h3><div class="tags"><span class="tag">PHP/Laravel</span><span class="tag">Python</span><span class="tag">Django</span><span class="tag">FastAPI</span><span class="tag">C#/ASP.NET</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Node.js</span><span class="tag">WordPress</span></div></div>
+      <div class="skill"><h3>AI &amp; automation</h3><div class="tags"><span class="tag">AI agents</span><span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">LLM workflows</span></div></div>
+      <div class="skill"><h3>Full-stack (web &amp; mobile)</h3><div class="tags"><span class="tag">PHP/Laravel</span><span class="tag">Python</span><span class="tag">C#/ASP.NET</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">Vue</span><span class="tag">Node.js</span><span class="tag">WordPress</span></div></div>
       <div class="skill"><h3>Cloud &amp; DevOps</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span></div></div>
       <div class="skill"><h3>Data</h3><div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Oracle PL/SQL</span><span class="tag">MSSQL</span><span class="tag">ClickHouse</span><span class="tag">Redis</span></div></div>
-      <div class="skill"><h3>Architecture &amp; practice</h3><div class="tags"><span class="tag">Microservices</span><span class="tag">REST APIs</span><span class="tag">WebSockets</span><span class="tag">OAuth2/JWT</span><span class="tag">TDD</span><span class="tag">Scrum</span></div></div>
+      <div class="skill"><h3>Architecture &amp; practice</h3><div class="tags"><span class="tag">System design</span><span class="tag">Microservices</span><span class="tag">Distributed systems</span><span class="tag">REST APIs</span><span class="tag">OAuth2/JWT</span><span class="tag">TDD</span><span class="tag">Test pyramid</span><span class="tag">Scrum</span></div></div>
+      <div class="skill"><h3>Leadership &amp; process</h3><div class="tags"><span class="tag">Multidisciplinary teams</span><span class="tag">Stakeholder management</span><span class="tag">Mentoring 50+ engineers</span><span class="tag">Hiring</span><span class="tag">Agile delivery</span></div></div>
       <div class="skill"><h3>Booking &amp; CRM integrations</h3><div class="tags"><span class="tag">OpenTable</span><span class="tag">SevenRooms</span><span class="tag">Salesforce</span><span class="tag">HubSpot</span><span class="tag">Airship</span><span class="tag">Stripe</span></div></div>
       <div class="skill"><h3>Devices &amp; networks</h3><div class="tags"><span class="tag">RFID</span><span class="tag">IoT</span><span class="tag">Cisco Meraki</span><span class="tag">Juniper</span><span class="tag">HP-Aruba</span></div></div>
     </div>
